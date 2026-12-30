@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>第21期 同窓会 2027</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0b14;color:#f3f1ea;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+main{flex:1;position:relative;min-height:0}
+#wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.9;padding:24px}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#helpBtn{flex:none;min-height:48px;width:100%;border:0;border-top:1px solid #cdb77c;background:#23232b;color:#f0dfae;font:inherit;font-size:16px;cursor:pointer}
+dialog{width:min(92vw,460px);max-height:88vh;overflow:auto;border:1px solid #a58238;border-radius:14px;padding:22px;background:#fffdf7;color:#2e2e2e;font-size:17px;line-height:1.75}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+h1{font-size:20px;margin:0 0 10px}
+ol{margin:0 0 16px;padding-left:1.4em}
+li{margin-bottom:12px}
+.b{display:block;width:100%;min-height:50px;padding:10px;border-radius:10px;border:1px solid #86652a;background:#fff;color:#5f4517;font:inherit;text-align:center;text-decoration:none;cursor:pointer;margin-top:6px}
+.b.p{background:#86652a;color:#fff}
+:focus-visible{outline:3px solid #4b8bf5;outline-offset:-3px}
+</style>
+</head>
+<body>
+<main>
+  <div id="wait">同窓会ポータルを開いています。<br>少しお待ちください。</div>
+  <iframe id="portal" title="同窓会ポータル" credentialless allow="clipboard-write"
+    src="https://script.google.com/macros/s/AKfycby6eoOU0HANiRb7Edj61wv_RpzZOEdHdO0as0N6M57-6i6W8nSWFcN2Q1AKD-524RRH/exec"></iframe>
+</main>
+<button id="helpBtn" type="button">うまく開けない方はこちら</button>
+<dialog id="help" aria-labelledby="ht">
+  <h1 id="ht">うまく開けないときは</h1>
+  <ol>
+    <li>もう一度、読み込んでみてください。
+      <button class="b" type="button" id="reload">もう一度読み込む</button></li>
+    <li>それでも開けないときは、別の画面で開いてみてください。
+      <a class="b" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycby6eoOU0HANiRb7Edj61wv_RpzZOEdHdO0as0N6M57-6i6W8nSWFcN2Q1AKD-524RRH/exec">別の画面で開く</a></li>
+    <li>どちらもうまくいかないときは、はがきに書いてある問合せ先へ、お気軽にご連絡ください。</li>
+  </ol>
+  <button class="b p" type="button" id="close">閉じる</button>
+</dialog>
+<script>
+var d=document.getElementById('help');
+document.getElementById('helpBtn').onclick=function(){d.showModal?d.showModal():d.setAttribute('open','')};
+document.getElementById('close').onclick=function(){d.close?d.close():d.removeAttribute('open')};
+document.getElementById('reload').onclick=function(){location.reload()};
+</script>
+</body>
+</html>
